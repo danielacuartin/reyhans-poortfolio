@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reyhans Quiroz — Fotografía Maracaibo</title>
+  <!-- Tipografías Clash Display y Satoshi vía Fontshare -->
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <a href="#inicio" class="brand">
+
+      <div class="brand-text">
+        <span class="brand-name">REYHANS QUIROZ</span>
+        <span class="brand-sub">FOTOGRAFÍA · MARACAIBO</span>
+      </div>
+    </a>
+
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href="#galerias">Galerías</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#perfil">Perfil</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+
+    <div class="nav-right">
+      <a href="#cotizar" class="btn-nav">COTIZAR <span>↗</span></a>
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="mobileMenu"
+      >
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MENÚ MÓVIL GLASSMORPHISM -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav class="mobile-nav-links" aria-label="Navegación móvil">
+      <a href="#galerias">Galerías</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#perfil">Perfil</a>
+      <a href="#contacto">Contacto</a>
+      <a href="#cotizar" class="btn-primary mobile-cta">COTIZAR ↗</a>
+    </nav>
+  </div>
+
+  <!-- HERO BANNER -->
+  <section class="hero" id="inicio">
+    <div class="orbit-stage" id="orbitStage" aria-label="Galería destacada en movimiento"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        MARACAIBO, ZULIA · FOTOGRAFÍA
+      </div>
+
+     
+
+      <h1 class="hero-title">
+  Instantes reales,<br class="br-mobile">
+  luz precisa y<br>
+  memoria visual.
+</h1>
+
+      <p class="hero-subtitle">
+        Cobertura fotográfica de eventos, sesiones personales, a domicilio y retratos familiares.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#galerias" class="btn-primary">
+          VER GALERÍAS
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+            <circle cx="12" cy="13" r="4"/>
+          </svg>
+        </a>
+        <a href="https://wa.me/584000000000" target="_blank" rel="noopener" class="btn-secondary">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+          WHATSAPP
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <figure class="lightbox-figure">
+      <div class="lightbox-header">
+        <span class="lightbox-caption" id="lightboxCaption"></span>
+        <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar">✕</button>
+      </div>
+      <img src="" alt="" id="lightboxImg" />
+    </figure>
+  </div>
+<!-- SECCIÓN 01: GALERÍAS FOTOGRÁFICAS -->
+  <section class="galleries-section" id="galerias">
+    <!-- Orbes sutiles para realzar el efecto Glassmorphism -->
+    <div class="glass-orb orb-1" aria-hidden="true"></div>
+    <div class="glass-orb orb-2" aria-hidden="true"></div>
+
+    <div class="galleries-header">
+      <div class="galleries-heading">
+        <span class="section-eyebrow">01 // PORTAFOLIO SELECCIONADO</span>
+        <h2 class="section-title">Galerías<br>Fotográficas</h2>
+      </div>
+
+      <!-- Filtros con estilo Glassmorphism -->
+      <div class="gallery-filters" id="galleryFilters" role="tablist" aria-label="Filtrar galerías">
+        <button class="filter-pill is-active" data-filter="all" role="tab" aria-selected="true">Todas</button>
+        <button class="filter-pill" data-filter="eventos" role="tab" aria-selected="false">Cobertura de Eventos</button>
+        <button class="filter-pill" data-filter="sesiones" role="tab" aria-selected="false">Sesiones de Fotos</button>
+        <button class="filter-pill" data-filter="domicilio" role="tab" aria-selected="false">Sesiones a Domicilio</button>
+        <button class="filter-pill" data-filter="familiares" role="tab" aria-selected="false">Fotos Familiares</button>
+      </div>
+    </div>
+
+    <!-- Escenario del carrusel tipo Coverflow -->
+    <div class="carousel-wrapper">
+      <div class="carousel-track" id="carouselTrack" aria-live="polite"></div>
+
+      <!-- Controles inferiores Glass -->
+      <div class="carousel-controls">
+        <button class="carousel-btn" id="prevSlide" aria-label="Galería anterior">←</button>
+        <div class="carousel-dots" id="carouselDots"></div>
+        <button class="carousel-btn" id="nextSlide" aria-label="Siguiente galería">→</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 02: SERVICIOS DE FOTOGRAFÍA -->
+  <section class="services-section" id="servicios">
+    <!-- Orbes suaves para que el efecto Glassmorphism tenga profundidad -->
+    <div class="glass-orb orb-3" aria-hidden="true"></div>
+    <div class="glass-orb orb-4" aria-hidden="true"></div>
+
+    <div class="services-container">
+      <div class="services-header">
+        <div class="services-heading">
+          <span class="section-eyebrow">02 // ESPECIALIDADES</span>
+          <h2 class="section-title">Servicios de Fotografía</h2>
+        </div>
+
+        <div class="services-badge">
+          <span class="badge-dot"></span>
+          Servicio 100% Fotográfico · Sin grabación de video
+        </div>
+      </div>
+
+      <div class="services-grid">
+        <!-- 01 -->
+        <article class="service-card accent-midnight">
+          <div class="service-card-top">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                <circle cx="12" cy="13" r="4"/>
+              </svg>
+            </div>
+            <span class="service-num">01</span>
+          </div>
+          <h3 class="service-title">Cobertura de Eventos</h3>
+          <p class="service-desc">
+            Celebraciones privadas, eventos corporativos, graduaciones y encuentros sociales con entrega digital en alta resolución.
+          </p>
+        </article>
+
+        <!-- 02 -->
+        <article class="service-card accent-moss">
+          <div class="service-card-top">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M5.5 21a6.5 6.5 0 0 1 13 0"/>
+              </svg>
+            </div>
+            <span class="service-num">02</span>
+          </div>
+          <h3 class="service-title">Sesiones de Fotos</h3>
+          <p class="service-desc">
+            Retratos individuales, marca personal, cumpleaños y sesiones en locaciones exteriores de Maracaibo.
+          </p>
+        </article>
+
+        <!-- 03 -->
+        <article class="service-card accent-midnight">
+          <div class="service-card-top">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 10.5L12 3l9 7.5"/>
+                <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/>
+                <path d="M10 21v-6h4v6"/>
+              </svg>
+            </div>
+            <span class="service-num">03</span>
+          </div>
+          <h3 class="service-title">Sesiones a Domicilio</h3>
+          <p class="service-desc">
+            Llevo iluminación portátil y equipo profesional directamente a tu hogar u oficina para mayor comodidad.
+          </p>
+        </article>
+
+        <!-- 04 -->
+        <article class="service-card accent-moss">
+          <div class="service-card-top">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </div>
+            <span class="service-num">04</span>
+          </div>
+          <h3 class="service-title">Fotos Familiares</h3>
+          <p class="service-desc">
+            Recuerdos naturales y espontáneos en familia, maternidad y retratos grupales en casa o al aire libre.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SECCIÓN 03: PERFIL DEL FOTÓGRAFO -->
+  <section class="profile-section" id="perfil">
+    <!-- Orbes ambientales para el efecto Glassmorphism -->
+    <div class="glass-orb orb-5" aria-hidden="true"></div>
+    <div class="glass-orb orb-6" aria-hidden="true"></div>
+
+    <!-- Máscara SVG para el recorte escalonado de la foto central -->
+    <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
+      <defs>
+        <clipPath id="profileCutout" clipPathUnits="objectBoundingBox">
+          <path d="
+            M 0.08,0
+            L 0.54,0
+            Q 0.62,0 0.62,0.06
+            L 0.62,0.08
+            Q 0.62,0.14 0.70,0.14
+            L 0.92,0.14
+            Q 1,0.14 1,0.20
+            L 1,0.94
+            Q 1,1 0.92,1
+            L 0.46,1
+            Q 0.38,1 0.38,0.94
+            L 0.38,0.92
+            Q 0.38,0.86 0.30,0.86
+            L 0.08,0.86
+            Q 0,0.86 0,0.80
+            L 0,0.06
+            Q 0,0 0.08,0
+            Z
+          " />
+        </clipPath>
+      </defs>
+    </svg>
+
+    <div class="profile-container">
+      <!-- FILA SUPERIOR: CÍRCULO GLASS + TARJETA BIO #03 -->
+      <div class="profile-top">
+        <div class="profile-circle-card">
+          <span class="circle-metric">100%</span>
+          <p class="circle-caption">Fotografía profesional y luz cuidada</p>
+        </div>
+
+        <article class="profile-bio-card">
+          <div class="profile-bio-num">
+            <span>#03</span>
+            <small>FOTÓGRAFO</small>
+          </div>
+          <div class="profile-bio-text">
+            <h2 class="profile-bio-title">Reyhans Quiroz</h2>
+            <p class="profile-bio-desc">
+              Fotógrafo radicado en Maracaibo especializado en cobertura de eventos, sesiones individuales, retratos a domicilio y fotografía familiar.
+              <span class="bio-muted">
+                Mi enfoque prioriza la naturalidad, la luz bien cuidada y entregas listas para conservar o compartir.
+              </span>
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <!-- ESCENARIO CENTRAL: TIPOGRAFÍA GIGANTE + RETRATO INCLINADO -->
+      <div class="profile-stage" id="profileStage">
+        <div class="profile-bg-type" aria-hidden="true">
+          <div class="bg-type-row">
+            <span class="type-muted">Enfoque</span>
+            <span class="type-solid">Natural</span>
+          </div>
+          <div class="bg-type-row">
+            <span class="type-solid">Reyhans</span>
+            <span class="type-muted">Quiroz</span>
+          </div>
+        </div>
+
+        <!-- Espacio para la foto de Reyhans (reemplaza el src por su retrato) -->
+        <div class="profile-photo-wrap" id="profilePhotoWrap">
+          <div class="profile-photo-frame">
+            <img
+              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=85"
+              alt="Reyhans Quiroz — Fotógrafo en Maracaibo"
+              class="profile-photo-img"
+              loading="lazy"
+            />
+            <!-- Etiqueta Glass flotante dentro del retrato -->
+            <div class="profile-photo-tag">
+              <span class="photo-tag-name">Reyhans Quiroz</span>
+              <span class="photo-tag-role">Fotógrafo · Maracaibo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FILA INFERIOR: ETIQUETAS DE ESPECIALIDAD EN GLASS -->
+      <div class="profile-pills">
+        <div class="profile-pill">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          Maracaibo, Zulia
+        </div>
+
+        <div class="profile-pill">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+            <circle cx="12" cy="13" r="4"/>
+          </svg>
+          Fotografía Profesional
+        </div>
+
+        <div class="profile-pill">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 10.5L12 3l9 7.5"/>
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/>
+          </svg>
+          Sesiones a Domicilio
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 04: CONTACTO -->
+  <section class="contact-section" id="contacto">
+    <!-- Orbes ambientales para el efecto Glassmorphism -->
+    <div class="glass-orb orb-7" aria-hidden="true"></div>
+    <div class="glass-orb orb-8" aria-hidden="true"></div>
+
+    <div class="contact-container" id="cotizar">
+      <!-- COLUMNA IZQUIERDA: INFO Y TARJETAS -->
+      <div class="contact-info">
+        <span class="section-eyebrow">04 // CONTACTO</span>
+        <h2 class="section-title">Reserva tu fecha.</h2>
+        <p class="contact-subtitle">
+          Escríbeme directamente por WhatsApp o correo para consultar disponibilidad y paquetes fotográficos en Maracaibo.
+        </p>
+
+        <div class="contact-cards">
+          <!-- WhatsApp -->
+          <a
+            href="https://wa.me/584121220741"
+            target="_blank"
+            rel="noopener"
+            class="contact-card accent-moss"
+          >
+            <div class="contact-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+            </div>
+            <div class="contact-card-text">
+              <span class="contact-label">WHATSAPP DIRECTO</span>
+              <span class="contact-value">0412-1220741</span>
+            </div>
+            <span class="contact-arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <!-- Correo -->
+          <a
+            href="mailto:quirozreyhans@gmail.com"
+            class="contact-card accent-midnight"
+          >
+            <div class="contact-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+            </div>
+            <div class="contact-card-text">
+              <span class="contact-label">CORREO ELECTRÓNICO</span>
+              <span class="contact-value">quirozreyhans@gmail.com</span>
+            </div>
+            <span class="contact-arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <!-- Ubicación -->
+          <div class="contact-card accent-moss is-static">
+            <div class="contact-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <div class="contact-card-text">
+              <span class="contact-label">UBICACIÓN</span>
+              <span class="contact-value">Maracaibo, Estado Zulia</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COLUMNA DERECHA: FORMULARIO GLASS -->
+      <div class="contact-form-wrap">
+        <form class="contact-form" id="bookingForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="clientName">TU NOMBRE</label>
+              <input
+                type="text"
+                id="clientName"
+                name="name"
+                placeholder="Ej. María Fernanda"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="clientService">SERVICIO REQUERIDO</label>
+              <div class="select-wrap">
+                <select id="clientService" name="service" required>
+                  <option value="Cobertura de Evento">Cobertura de Evento</option>
+                  <option value="Sesión de Fotos">Sesión de Fotos</option>
+                  <option value="Sesión a Domicilio">Sesión a Domicilio</option>
+                  <option value="Fotos Familiares">Fotos Familiares</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="clientDate">FECHA ESTIMADA</label>
+              <input
+                type="text"
+                id="clientDate"
+                name="date"
+                placeholder="Ej. Sábado 15 de Diciembre"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="clientLocation">ZONA / LUGAR EN MARACAIBO</label>
+              <input
+                type="text"
+                id="clientLocation"
+                name="location"
+                placeholder="Ej. Zona Norte / Domicilio"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="clientDetails">DETALLES BREVES</label>
+            <textarea
+              id="clientDetails"
+              name="details"
+              rows="4"
+              placeholder="Cuéntame brevemente qué deseas fotografiar..."
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn-submit">
+            RESERVAR
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"/>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <p class="footer-copy">
+        © 2026 Reyhans Quiroz · Fotografía Profesional — Maracaibo, Venezuela.
+      </p>
+
+        <p class="footer-credits">
+            Diseñado y desarrollado por Aurea Studio </p>
+    </div>
+  </footer>
+
+  <!-- MODAL POPUP DE GALERÍA (GLASSMORPHISM) -->
+  <div class="gallery-modal" id="galleryModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="gallery-modal-backdrop" id="galleryModalBackdrop"></div>
+
+    <div class="gallery-modal-dialog">
+      <div class="gallery-modal-header">
+        <div class="modal-heading">
+          <div class="modal-meta">
+            <span class="modal-tag" id="modalTag"></span>
+            <span class="modal-count" id="modalCount"></span>
+          </div>
+          <h3 class="modal-title" id="modalTitle"></h3>
+          <p class="modal-subtitle" id="modalSubtitle"></p>
+        </div>
+
+        <button class="modal-close" id="galleryModalClose" aria-label="Cerrar galería">✕</button>
+      </div>
+
+      <div class="gallery-modal-body">
+        <div class="gallery-modal-grid" id="galleryModalGrid"></div>
+      </div>
+
+      <div class="gallery-modal-footer">
+        <span class="modal-location" id="modalLocation"></span>
+        <a href="#cotizar" class="btn-primary modal-cta" id="modalQuoteBtn">COTIZAR ESTA SESIÓN ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX (PANTALLA COMPLETA + NAVEGACIÓN) -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <figure class="lightbox-figure">
+      <div class="lightbox-header">
+        <div class="lightbox-meta">
+          <span class="lightbox-counter" id="lightboxCounter"></span>
+          <span class="lightbox-caption" id="lightboxCaption"></span>
+        </div>
+        <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="lightbox-stage">
+        <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Foto anterior">←</button>
+        <img src="" alt="" id="lightboxImg" />
+        <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Siguiente foto">→</button>
+      </div>
+    </figure>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
